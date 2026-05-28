@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-pink-bg font-sans text-pink-deep;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ─── Safe area (iOS notch / home bar) ───────────────────────────────────────── */
+.pt-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ─── Leaflet overrides ─────────────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: 'DM Sans', sans-serif;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(212, 20, 90, 0.15) !important;
+  border: 1px solid #F7C5D4;
+}
+.leaflet-popup-tip {
+  background: white !important;
+}
+
+/* ─── Scrollbar hide (stop pills) ───────────────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Misc ───────────────────────────────────────────────────────────────────── */
+button {
+  cursor: pointer;
+  -webkit-appearance: none;
+}
